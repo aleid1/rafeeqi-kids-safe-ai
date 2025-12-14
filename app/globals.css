@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for Color System */
+:root {
+  /* Primary Colors - Teal/Turquoise */
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+
+  /* Secondary Colors - Purple */
+  --color-secondary-500: #a855f7;
+  --color-secondary-600: #9333ea;
+
+  /* Accent Colors - Pink */
+  --color-accent-500: #ec4899;
+  --color-accent-600: #db2777;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900 antialiased;
+    font-family: 'Inter', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-teal-500 ring-offset-2;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better text rendering */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Modern 2025 Design System */
+@layer components {
+  /* Modern Primary Button - Clean & Minimal */
+  .btn-primary-modern {
+    @apply inline-flex items-center justify-center
+           px-5 py-2.5 rounded-xl font-semibold text-white
+           bg-teal-500 hover:bg-teal-600
+           active:bg-teal-700
+           transition-all duration-150 ease-out
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed
+           min-h-[44px];
+  }
+
+  /* Primary Large Button */
+  .btn-primary-large {
+    @apply inline-flex items-center justify-center
+           px-8 py-4 rounded-2xl font-semibold text-white text-lg
+           bg-gradient-to-r from-teal-500 to-teal-600
+           hover:from-teal-600 hover:to-teal-700
+           hover:shadow-lg
+           active:scale-[0.98]
+           transition-all duration-150 ease-out
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2
+           min-h-[56px];
+  }
+
+  /* Secondary Large Button */
+  .btn-secondary-large {
+    @apply inline-flex items-center justify-center
+           px-8 py-4 rounded-2xl font-semibold text-gray-700 text-lg
+           bg-white hover:bg-gray-50
+           border-2 border-gray-200 hover:border-gray-300
+           active:scale-[0.98]
+           transition-all duration-150 ease-out
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-2
+           min-h-[56px];
+  }
+
+  /* Modern Feature Card */
+  .feature-card-modern {
+    @apply bg-white rounded-2xl p-8
+           hover:shadow-lg
+           transition-all duration-200 ease-out
+           border border-gray-100
+           animate-fade-in-up;
+  }
+
+  /* Minimal Activity Card */
+  .activity-card-minimal {
+    @apply bg-white rounded-xl p-6 text-center
+           hover:shadow-md hover:bg-gray-50
+           transition-all duration-200 ease-out
+           cursor-pointer
+           animate-fade-in-up;
+  }
+
+  /* Clean Animation: Fade In Up */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+}
+
+/* Hand-drawn sketch effects */
+.sketch-box {
+  position: relative;
+  background: white;
+  border: 3px solid #333;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow: 
+    3px 3px 0px #333,
+    6px 6px 0px rgba(0,0,0,0.1);
+}
+
+.sketch-button {
+  position: relative;
+  border: 3px solid #333;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  transition: all 0.1s ease;
+  box-shadow: 2px 2px 0px #333;
+}
+
+.sketch-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px #333;
+}
+
+.sketch-button:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0px #333;
+}
+
+/* Wiggle animation */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+/* Bounce */
+@keyframes bounce-fun {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.bounce-fun {
+  animation: bounce-fun 2s ease-in-out infinite;
+}
+
+/* Crayon scribble backgrounds */
+.crayon-bg {
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,.1) 10px, rgba(255,255,255,.1) 20px),
+    repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,.1) 10px, rgba(255,255,255,.1) 20px);
+}
+
+/* Fun colors */
+.bg-kids-blue { background-color: #4ECDC4; }
+.bg-kids-pink { background-color: #FF6B9D; }
+.bg-kids-yellow { background-color: #FFE66D; }
+.bg-kids-purple { background-color: #9D84B7; }
+.bg-kids-green { background-color: #95E1D3; }
+.bg-kids-orange { background-color: #FFB26B; }
+
+/* Paper texture */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23f5f5f5' fill-opacity='0.4' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #FFE66D;
+  border-radius: 10px;
+  border: 2px solid #333;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #FF6B9D;
+  border-radius: 10px;
+  border: 2px solid #333;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #FF5588;
+}
+
+/* Speech bubble */
+.speech-bubble {
+  position: relative;
+  background: white;
+  border: 3px solid #333;
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 3px 3px 0px #333;
+}
+
+.speech-bubble-user {
+  background: #4ECDC4;
+  border: 3px solid #333;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border: 15px solid transparent;
+  border-top-color: white;
+  border-bottom: 0;
+  margin-left: -15px;
+  margin-bottom: -15px;
+}
+
+/* Star decorations */
+.star-decoration {
+  position: relative;
+}
+
+.star-decoration::before {
+  content: '⭐';
+  position: absolute;
+  font-size: 2rem;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Doodle underline */
+.doodle-underline {
+  position: relative;
+}
+
+.doodle-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #FF6B9D;
+  transform: rotate(-1deg);
+}
+
+/* Fun input */
+input, textarea {
+  border: 3px solid #333 !important;
+  border-radius: 15px 225px 15px 255px/255px 15px 225px 15px !important;
+  font-family: 'Patrick Hand', 'Noto Sans Arabic', cursive !important;
+  font-size: 1.1rem !important;
+}
+
+input:focus, textarea:focus {
+  outline: none !important;
+  box-shadow: 4px 4px 0px #FF6B9D !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Arabic support */
+[dir="rtl"] {
+  font-family: 'Noto Sans Arabic', 'Patrick Hand', cursive;
+}
+
+[dir="rtl"] .speech-bubble::after {
+  left: auto;
+  right: 20px;
+  margin-left: 0;
+  margin-right: -15px;
+}

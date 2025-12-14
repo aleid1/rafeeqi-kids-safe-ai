@@ -1,0 +1,169 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String          @id @default(cuid())
+  email             String          @unique
+  name              String?
+  password          String
+  role              UserRole        @default(CHILD)
+  age               Int?
+  parentId          String?
+  dailyMessageLimit Int             @default(100)
+  sessionDuration   Int             @default(60)
+  filterStrictness  String          @default("strict")
+  emailVerified     DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  activities        Activity[]
+  conversations     Conversation[]
+  parentalAlerts    ParentalAlert[]
+  parent            User?           @relation("ParentChild", fields: [parentId], references: [id], onDelete: Cascade)
+  children          User[]          @relation("ParentChild")
+
+  @@index([email])
+  @@index([parentId])
+}
+
+model Conversation {
+  id            String    @id @default(cuid())
+  userId        String
+  title         String?
+  messageCount  Int       @default(0)
+  flaggedCount  Int       @default(0)
+  lastMessageAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages      Message[]
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  role           String
+  content        String
+  wasFiltered    Boolean      @default(false)
+  riskScore      Int?
+  flagged        Boolean      @default(false)
+  flagReason     String?
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model Activity {
+  id          String       @id @default(cuid())
+  userId      String
+  type        ActivityType
+  description String
+  metadata    String?
+  wasBlocked  Boolean      @default(false)
+  riskScore   Int?
+  violations  String?
+  createdAt   DateTime     @default(now())
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+  @@index([wasBlocked])
+}
+
+model ParentalAlert {
+  id           String        @id @default(cuid())
+  parentId     String
+  childName    String
+  severity     AlertSeverity
+  type         String
+  message      String
+  read         Boolean       @default(false)
+  acknowledged DateTime?
+  activityId   String?
+  metadata     String?
+  createdAt    DateTime      @default(now())
+  parent       User          @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([read])
+  @@index([severity])
+  @@index([createdAt])
+}
+
+model BlockedContent {
+  id                String   @id @default(cuid())
+  userId            String
+  contentType       String
+  content           String
+  islamicViolations String?
+  adultViolations   String?
+  riskScore         Int
+  conversationId    String?
+  createdAt         DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([riskScore])
+}
+
+model CustomBlocklist {
+  id        String   @id @default(cuid())
+  parentId  String
+  keyword   String
+  language  String   @default("en")
+  category  String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([parentId])
+  @@index([active])
+}
+
+model UsageStats {
+  id             String   @id @default(cuid())
+  userId         String
+  date           DateTime @db.Date
+  messagesCount  Int      @default(0)
+  blockedCount   Int      @default(0)
+  sessionMinutes Int      @default(0)
+  avgRiskScore   Float?
+  highRiskCount  Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+}
+
+enum UserRole {
+  PARENT
+  CHILD
+}
+
+enum ActivityType {
+  CHAT_MESSAGE
+  LOGIN
+  LOGOUT
+  SETTINGS_CHANGE
+  CONTENT_BLOCKED
+  PARENTAL_ALERT
+}
+
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
